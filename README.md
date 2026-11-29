@@ -13,6 +13,7 @@ Type a description, and a configurable LLM (Claude, OpenAI, any OpenAI-compatibl
 - **URL-encoded state** — the full page is gzip-compressed and base64url-encoded into `?s=`, so any page can be shared or restored by link alone — no server, no storage
 - **Floating control panel** — regenerate, copy share URL, configure, or reset — draggable and survives every generation
 - **Self-modifying** — generated pages can trigger their own regeneration via `window.regenerate(prompt)`
+- **Live model lists** — the Claude and OpenAI model dropdowns are loaded from each provider's `/v1/models` API with your key (cached for 12 hours), so new models show up without a code change. `auto` follows the newest Sonnet on Claude and the recommended GPT tier on OpenAI. A saved model the provider has retired falls back to `auto`
 - **Precomputed presets** — the four preset buttons ship with a precomputed result inlined as `?s=` state, so clicking one opens its demo instantly with no API key. Sources live in `examples/`; run `node examples/build.mjs` after editing them
 
 ## providers

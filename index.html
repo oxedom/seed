@@ -118,13 +118,13 @@
             class="w-full bg-white border border-ink px-3 py-2 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-ink">
         </div>
         <div>
-          <label class="block text-xs font-mono uppercase tracking-wider text-stone-500 mb-1">model</label>
+          <div class="flex items-center justify-between mb-1">
+            <label for="anthropic-model" class="block text-xs font-mono uppercase tracking-wider text-stone-500">model</label>
+            <button type="button" data-models-refresh="anthropic" class="text-[10px] font-mono uppercase tracking-wider text-stone-400 hover:text-ink underline" title="fetch the current model list from anthropic">refresh</button>
+          </div>
           <select id="anthropic-model"
-            class="w-full bg-white border border-ink px-3 py-2 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-ink">
-            <option value="claude-sonnet-4-6">claude-sonnet-4-6  (sonnet 4.6)</option>
-            <option value="claude-opus-4-7">claude-opus-4-7  (opus 4.7 · most capable)</option>
-            <option value="claude-haiku-4-5-20251001">claude-haiku-4-5-20251001  (haiku 4.5 · fast)</option>
-          </select>
+            class="w-full bg-white border border-ink px-3 py-2 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-ink"></select>
+          <p id="anthropic-models-status" class="mt-1 text-[10px] text-stone-500 leading-snug"></p>
         </div>
       </div>
 
@@ -136,12 +136,16 @@
             class="w-full bg-white border border-ink px-3 py-2 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-ink">
         </div>
         <div>
-          <label class="block text-xs font-mono uppercase tracking-wider text-stone-500 mb-1">model</label>
-          <input id="openai-model" placeholder="gpt-5.5"
-            class="w-full bg-white border border-ink px-3 py-2 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-ink">
+          <div class="flex items-center justify-between mb-1">
+            <label for="openai-model" class="block text-xs font-mono uppercase tracking-wider text-stone-500">model</label>
+            <button type="button" data-models-refresh="openai" class="text-[10px] font-mono uppercase tracking-wider text-stone-400 hover:text-ink underline" title="fetch the current model list from openai">refresh</button>
+          </div>
+          <select id="openai-model"
+            class="w-full bg-white border border-ink px-3 py-2 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-ink"></select>
+          <p id="openai-models-status" class="mt-1 text-[10px] text-stone-500 leading-snug"></p>
         </div>
         <div class="text-[10px] text-stone-600 bg-stone-50 border border-stone-300 p-2 leading-relaxed">
-          Uses OpenAI's Responses API directly from this browser. The key is stored in localStorage and sent only with generation requests.
+          Uses OpenAI's Responses API directly from this browser. The key is stored in localStorage and sent only to OpenAI, with generation and model-list requests.
         </div>
       </div>
 
@@ -223,7 +227,7 @@
   }
 
   class AnthropicProvider extends LLMProvider {
-    constructor({ apiKey, model = 'claude-sonnet-4-6' }) {
+    constructor({ apiKey, model }) {
       super();
       this.apiKey = apiKey;
       this.model = model;
@@ -231,6 +235,7 @@
     get label() { return `anthropic · ${this.model}`; }
     async generate({ systemPrompt, userPrompt, maxTokens = 4096, signal }) {
       if (!this.apiKey) throw new Error('no anthropic api key set — open config');
+      if (!this.model) throw new Error('no anthropic model set');
       const res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         signal,
@@ -260,7 +265,7 @@
   }
 
   class OpenAIProvider extends LLMProvider {
-    constructor({ apiKey, model = 'gpt-5.5' }) {
+    constructor({ apiKey, model }) {
       super();
       this.apiKey = apiKey;
       this.model = model;
@@ -495,17 +500,29 @@ Begin your output with the opening tag now.`;
 
   const LS_KEY = 'seed_config_v1';
 
+  // model: 'auto' follows the provider's recommended model (see MODEL CATALOG).
   const defaultConfig = {
     kind: 'anthropic',
-    anthropic: { apiKey: '', model: 'claude-sonnet-4-6' },
-    openai: { apiKey: '', model: 'gpt-5.5' },
+    anthropic: { apiKey: '', model: 'auto' },
+    openai: { apiKey: '', model: 'auto' },
   };
+
+  // Former hardcoded defaults. A config still holding one never picked a model
+  // on purpose, so it moves to 'auto' and keeps up with new releases.
+  const LEGACY_DEFAULT_MODELS = { anthropic: ['claude-sonnet-4-6'], openai: ['gpt-5.5'] };
 
   function loadConfig() {
     try {
       const raw = localStorage.getItem(LS_KEY);
       if (!raw) return structuredClone(defaultConfig);
-      const merged = { ...structuredClone(defaultConfig), ...JSON.parse(raw) };
+      const saved = JSON.parse(raw);
+      const merged = { ...structuredClone(defaultConfig), ...saved };
+      for (const kind of ['anthropic', 'openai']) {
+        merged[kind] = { ...defaultConfig[kind], ...saved[kind] };
+        if (!merged[kind].model || LEGACY_DEFAULT_MODELS[kind].includes(merged[kind].model)) {
+          merged[kind].model = 'auto';
+        }
+      }
       if (!['anthropic', 'openai', 'local'].includes(merged.kind)) merged.kind = 'anthropic';
       return merged;
     } catch {
@@ -549,6 +566,199 @@ Begin your output with the opening tag now.`;
   let currentAbort = null;
 
   // ==========================================================================
+  // MODEL CATALOG
+  // ==========================================================================
+  // Model dropdowns list what each provider's GET /v1/models returns for your
+  // key, so new releases show up without editing this file. The list is cached
+  // in localStorage and refetched when a key is entered, when config opens, and
+  // in the background once it is older than MODEL_CACHE_TTL.
+  // FALLBACK_MODELS is shown only before a key is set or if the fetch fails.
+  // ==========================================================================
+
+  const MODELS_LS_KEY = 'seed_models_v1';
+  const MODEL_CACHE_TTL = 12 * 60 * 60 * 1000;
+
+  const FALLBACK_MODELS = {
+    anthropic: [
+      { id: 'claude-sonnet-5-5', name: 'sonnet 5.5', note: 'fast', line: 'sonnet' },
+      { id: 'claude-opus-5-5',   name: 'opus 5.5', line: 'opus' },
+      { id: 'claude-fable-5-2',  name: 'fable 5.2', note: 'most capable', line: 'fable' },
+      { id: 'claude-haiku-5-5',  name: 'haiku 5.5', note: 'fastest', line: 'haiku' },
+    ],
+    openai: [
+      { id: 'gpt-6.2-sol',   note: 'everyday' },
+      { id: 'gpt-6.2-astra', note: 'most capable' },
+      { id: 'gpt-6.1-terra', note: 'fast' },
+      { id: 'gpt-6-luna',    note: 'fastest' },
+    ],
+  };
+
+  async function modelListError(provider, res) {
+    const t = await res.text();
+    let msg = t.slice(0, 160);
+    try { msg = JSON.parse(t).error?.message || msg; } catch {}
+    return new Error(`${provider} ${res.status}: ${msg}`);
+  }
+
+  // Each fetcher returns { models, ids }: models is what the dropdown offers;
+  // ids is every id the API returned, used to tell a retired model from one
+  // that is only hidden by the filter below.
+  async function fetchAnthropicModels(apiKey) {
+    const res = await fetch('https://api.anthropic.com/v1/models?limit=1000', {
+      headers: {
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true',
+      },
+    });
+    if (!res.ok) throw await modelListError('anthropic', res);
+    const { data = [] } = await res.json();
+    const models = data.map(m => ({
+      id: m.id,
+      name: (m.display_name || '').replace(/^claude\s+/i, '').toLowerCase(),
+      line: m.line ?? (m.id.match(/haiku|sonnet|opus|fable|mythos/)?.[0] || null),
+      deprecated: m.lifecycle ? m.lifecycle !== 'active' : !!m.deprecated_at,
+      created: Date.parse(m.created_at) || 0,
+    }));
+    return { models: sortModels(models), ids: data.map(m => m.id) };
+  }
+
+  // OpenAI lists every model the key can use (embeddings, audio, images…).
+  // Keep the text models the Responses API can drive.
+  const OPENAI_TEXT_MODEL = /^(gpt-|chatgpt-|o\d|ft:)/;
+  const OPENAI_NOT_TEXT = /embed|tts|whisper|transcri|realtime|audio|image|dall-e|moderation|live|search|cyber|sora|computer-use|instruct|davinci|babbage/i;
+  async function fetchOpenAIModels(apiKey) {
+    const res = await fetch('https://api.openai.com/v1/models', {
+      headers: { 'Authorization': `Bearer ${apiKey}` },
+    });
+    if (!res.ok) throw await modelListError('openai', res);
+    const { data = [] } = await res.json();
+    const models = data
+      .filter(m => OPENAI_TEXT_MODEL.test(m.id) && !OPENAI_NOT_TEXT.test(m.id))
+      .map(m => ({ id: m.id, deprecated: !!m.shutdown_date, created: m.created || 0 }));
+    return { models: sortModels(models), ids: data.map(m => m.id) };
+  }
+
+  // Active before deprecated, newest first within each.
+  function sortModels(models) {
+    return models.sort((a, b) => (a.deprecated - b.deprecated) || (b.created - a.created));
+  }
+
+  const MODEL_FETCHERS = { anthropic: fetchAnthropicModels, openai: fetchOpenAIModels };
+
+  let modelCache = (() => {
+    try { return JSON.parse(localStorage.getItem(MODELS_LS_KEY)) || {}; } catch { return {}; }
+  })();
+  const modelErrors = {};
+  const modelFetches = {};
+  const modelNotices = {};
+  const retiredModels = {};
+
+  function modelsFor(kind) {
+    return modelCache[kind]?.models?.length ? modelCache[kind].models : FALLBACK_MODELS[kind];
+  }
+
+  // What 'auto' resolves to.
+  function recommendedModel(kind, models = modelsFor(kind)) {
+    const active = models.filter(m => !m.deprecated);
+    const pool = active.length ? active : models;
+    if (kind === 'anthropic') {
+      // Newest sonnet: the speed/quality sweet spot for generating a page.
+      return (pool.find(m => m.line === 'sonnet') || pool[0] || FALLBACK_MODELS.anthropic[0]).id;
+    }
+    // OpenAI's list carries no tier metadata: take the first known tier the key
+    // can use, else the newest plain gpt-* model.
+    const ids = new Set(pool.map(m => m.id));
+    return FALLBACK_MODELS.openai.find(m => ids.has(m.id))?.id
+      || pool.find(m => /^gpt-\d/.test(m.id) && !/mini|nano|codex|pro/.test(m.id))?.id
+      || pool[0]?.id
+      || FALLBACK_MODELS.openai[0].id;
+  }
+
+  function resolveModel(kind) {
+    const m = config[kind].model;
+    return !m || m === 'auto' ? recommendedModel(kind) : m;
+  }
+
+  function timeAgo(t) {
+    const min = Math.round((Date.now() - t) / 60000);
+    if (min < 1) return 'just now';
+    if (min < 60) return `${min}m ago`;
+    const h = Math.round(min / 60);
+    return h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
+  }
+
+  function renderModelSelect(kind, selected) {
+    const sel = document.getElementById(`${kind}-model`);
+    const status = document.getElementById(`${kind}-models-status`);
+    if (!sel) return;
+    const models = modelsFor(kind);
+    const auto = recommendedModel(kind, models);
+    sel.replaceChildren(new Option(`auto  (${auto}${kind === 'anthropic' ? ' · newest sonnet' : ''})`, 'auto'));
+    for (const m of models) {
+      const detail = [m.name, m.note, m.deprecated && 'deprecated'].filter(Boolean).join(' · ');
+      sel.add(new Option(detail ? `${m.id}  (${detail})` : m.id, m.id));
+    }
+    if (selected && selected !== 'auto' && !models.some(m => m.id === selected)) {
+      sel.add(new Option(`${selected}  (not in list)`, selected));
+    }
+    sel.value = selected || 'auto';
+
+    if (!status) return;
+    const cached = modelCache[kind];
+    const parts = [];
+    if (modelFetches[kind]) parts.push('fetching the current model list…');
+    else if (modelErrors[kind]) parts.push(`couldn't fetch the model list (${modelErrors[kind]}) · showing the ${cached ? 'cached' : 'built-in'} list`);
+    else if (cached) parts.push(`${cached.models.length} models · live from the ${kind} api · ${timeAgo(cached.fetchedAt)}`);
+    else parts.push('built-in list · add an api key to load the live list');
+    if (modelNotices[kind]) parts.push(modelNotices[kind]);
+    status.textContent = parts.join(' · ');
+  }
+
+  // Fetches the live list for `apiKey`. When that is the saved key and the
+  // saved model is gone from the provider (retired), config moves to 'auto'.
+  // Concurrent calls for the same provider and key share one request.
+  function refreshModels(kind, apiKey) {
+    if (!apiKey) return Promise.resolve(false);
+    if (modelFetches[kind]?.apiKey === apiKey) return modelFetches[kind].promise;
+    const promise = (async () => {
+      try {
+        const { models, ids } = await MODEL_FETCHERS[kind](apiKey);
+        if (modelFetches[kind]?.promise !== promise) return false; // superseded by a newer key
+        if (!models.length) throw new Error('no usable models returned');
+        modelCache[kind] = { models, fetchedAt: Date.now() };
+        try { localStorage.setItem(MODELS_LS_KEY, JSON.stringify(modelCache)); } catch {}
+        modelErrors[kind] = null;
+        const saved = config[kind].model;
+        if (apiKey === config[kind].apiKey && saved !== 'auto' && !ids.includes(saved)) {
+          config[kind].model = 'auto';
+          saveConfig(config);
+          retiredModels[kind] = saved;
+          modelNotices[kind] = `${saved} is no longer offered · switched to auto`;
+          console.info(`[seed:models] ${kind}: ${saved} is no longer offered, switched to auto (${recommendedModel(kind)})`);
+        }
+        return true;
+      } catch (e) {
+        modelErrors[kind] = e.message;
+        console.warn(`[seed:models] ${kind}: model list fetch failed —`, e.message);
+        return false;
+      } finally {
+        if (modelFetches[kind]?.promise === promise) delete modelFetches[kind];
+      }
+    })();
+    modelFetches[kind] = { apiKey, promise };
+    return promise;
+  }
+
+  // Background refresh on load for every provider with a saved key and a stale list.
+  function refreshStaleModels() {
+    for (const kind of ['anthropic', 'openai']) {
+      const fetchedAt = modelCache[kind]?.fetchedAt || 0;
+      if (config[kind].apiKey && Date.now() - fetchedAt > MODEL_CACHE_TTL) refreshModels(kind, config[kind].apiKey);
+    }
+  }
+
+  // ==========================================================================
   // SETTINGS MODAL
   // ==========================================================================
 
@@ -558,9 +768,9 @@ Begin your output with the opening tag now.`;
   function syncSettingsUI() {
     $('provider-kind').value = config.kind;
     $('anthropic-key').value = config.anthropic.apiKey;
-    $('anthropic-model').value = config.anthropic.model;
     $('openai-key').value = config.openai.apiKey;
-    $('openai-model').value = config.openai.model;
+    renderModelSelect('anthropic', config.anthropic.model);
+    renderModelSelect('openai', config.openai.model);
     document.querySelectorAll('[data-when]').forEach(el => {
       el.classList.toggle('hidden', el.dataset.when !== config.kind);
     });
@@ -571,11 +781,11 @@ Begin your output with the opening tag now.`;
       kind,
       anthropic: {
         apiKey: $('anthropic-key').value.trim(),
-        model: $('anthropic-model').value.trim() || 'claude-sonnet-4-6',
+        model: $('anthropic-model').value || 'auto',
       },
       openai: {
         apiKey: $('openai-key').value.trim(),
-        model: $('openai-model').value.trim() || 'gpt-5.5',
+        model: $('openai-model').value || 'auto',
       },
     };
   }
@@ -608,11 +818,37 @@ Begin your output with the opening tag now.`;
     }
   }
 
-  $('cm-config').onclick = () => {
+  // Refetch a provider's model list with the key currently in the form,
+  // keeping whatever model is selected in the form.
+  async function refreshModelsInForm(kind) {
+    const apiKey = $(`${kind}-key`).value.trim();
+    if (!apiKey) return;
+    const promise = refreshModels(kind, apiKey);
+    renderModelSelect(kind, $(`${kind}-model`).value); // shows "fetching…"
+    await promise;
+    const selected = $(`${kind}-model`).value;
+    // A retired saved model was just moved to auto: follow it in the form too.
+    renderModelSelect(kind, selected === retiredModels[kind] ? 'auto' : selected);
+  }
+
+  function openSettings() {
     syncSettingsUI();
     modal.classList.remove('hidden');
     if (config.kind === 'local') refreshLocalStatus();
-  };
+    else refreshModelsInForm(config.kind);
+  }
+
+  $('cm-config').onclick = openSettings;
+  for (const kind of ['anthropic', 'openai']) {
+    $(`${kind}-key`).addEventListener('change', () => refreshModelsInForm(kind));
+  }
+  document.querySelectorAll('[data-models-refresh]').forEach(btn => {
+    btn.onclick = () => {
+      const kind = btn.dataset.modelsRefresh;
+      if ($(`${kind}-key`).value.trim()) refreshModelsInForm(kind);
+      else $(`${kind}-models-status`).textContent = 'enter an api key first, then refresh';
+    };
+  });
   $('settings-close').onclick = () => modal.classList.add('hidden');
   modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
   $('provider-kind').addEventListener('change', () => {
@@ -621,6 +857,7 @@ Begin your output with the opening tag now.`;
       el.classList.toggle('hidden', el.dataset.when !== kind);
     });
     if (kind === 'local') refreshLocalStatus();
+    else refreshModelsInForm(kind);
   });
   $('settings-save').onclick = () => {
     config = readSettingsUI();
@@ -665,10 +902,10 @@ Begin your output with the opening tag now.`;
 
   function buildProvider() {
     if (config.kind === 'anthropic') {
-      return makeProvider({ kind: 'anthropic', ...config.anthropic });
+      return makeProvider({ kind: 'anthropic', ...config.anthropic, model: resolveModel('anthropic') });
     }
     if (config.kind === 'openai') {
-      return makeProvider({ kind: 'openai', ...config.openai });
+      return makeProvider({ kind: 'openai', ...config.openai, model: resolveModel('openai') });
     }
     return makeProvider({ kind: 'local' });
   }
@@ -962,11 +1199,7 @@ Begin your output with the opening tag now.`;
     }
 
     const bpConfigBtn = document.getElementById('bp-config-btn');
-    if (bpConfigBtn) bpConfigBtn.onclick = () => {
-      syncSettingsUI();
-      modal.classList.remove('hidden');
-      if (config.kind === 'local') refreshLocalStatus();
-    };
+    if (bpConfigBtn) bpConfigBtn.onclick = openSettings;
 
     refreshStatusDot();
     resizeTa();
@@ -1074,6 +1307,7 @@ Begin your output with the opening tag now.`;
     renderBootstrap();
   }
   restoreOrBootstrap();
+  refreshStaleModels();
 </script>
 
 </body>
