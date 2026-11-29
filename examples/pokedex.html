@@ -1,0 +1,267 @@
+<div id="pkd-root" class="min-h-screen">
+<style>
+#pkd-root{--r:#e8323c;--b:#2a6fdb;--y:#ffcb05;--n:#1a2350;--s:#eaf2ff;--m:#4a5683;position:relative;overflow-x:hidden;color:var(--n);background:var(--s) radial-gradient(rgba(42,111,219,.13) 2px,transparent 2.5px) 0 0/24px 24px;font-family:ui-rounded,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.pkd-h{font-family:"Arial Black","Segoe UI Black",system-ui,sans-serif;font-weight:900}
+.pkd-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.pkd-hero{position:relative;color:#fff;padding:26px 0 130px;overflow:hidden;background:radial-gradient(circle at 74% 62%,#ff7a5c 0,transparent 40%),repeating-conic-gradient(from 0deg at 74% 62%,rgba(255,255,255,.08) 0 9deg,transparent 9deg 18deg),var(--r)}
+.pkd-brand{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.16em}
+.pkd-brand span{font-size:11px;background:#fff;color:var(--n);padding:3px 8px;border-radius:7px!important}
+.pkd-orb{width:30px;height:30px;flex:none;position:relative;border:3px solid var(--n);border-radius:50%!important;background:linear-gradient(var(--y) 0 43%,var(--n) 43% 57%,#fff 57%);box-shadow:2px 2px 0 var(--n)}
+.pkd-orb:after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;background:#fff;border:2.5px solid var(--n);transform:translate(-50%,-50%) rotate(45deg)}
+.pkd-hin{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;margin-top:40px}
+.pkd-chip{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:var(--n);border:3px solid var(--n);border-radius:999px!important;padding:6px 14px;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;box-shadow:3px 3px 0 var(--n)}
+.pkd-title{margin:24px 0 0;font-size:clamp(64px,10vw,132px);line-height:.9;letter-spacing:-.01em;color:var(--y);-webkit-text-stroke:5px var(--n);paint-order:stroke fill;text-shadow:0 8px 0 var(--n),8px 12px 0 rgba(26,35,80,.3);transform:rotate(-3deg);transform-origin:left bottom}
+.pkd-rib{display:inline-block;margin-top:14px;background:var(--b);border:4px solid var(--n);border-radius:14px!important;padding:6px 22px 6px 28px;font-size:clamp(20px,2.4vw,30px);letter-spacing:.38em;box-shadow:6px 6px 0 var(--n);transform:rotate(-3deg) translateX(14px)}
+.pkd-tag{max-width:520px;margin:28px 0 0;font-size:19px;line-height:1.5;font-weight:600;text-shadow:0 2px 0 rgba(26,35,80,.25)}
+.pkd-tag b{color:var(--y)}
+.pkd-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.pkd-btn{font:inherit;font-weight:900;font-size:15px;letter-spacing:.05em;text-transform:uppercase;padding:13px 22px;color:var(--n);border:4px solid var(--n);border-radius:16px!important;box-shadow:0 6px 0 var(--n);cursor:pointer;transition:.12s}
+.pkd-btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--n)}
+.pkd-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--n)}
+.pkd-by{background:var(--y)}.pkd-bw{background:#fff}
+.pkd-meta{display:flex;flex-wrap:wrap;gap:20px;margin-top:28px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.pkd-meta span{display:flex;align-items:center;gap:8px}
+.pkd-meta i{font-style:normal;font-size:17px;background:var(--n);color:var(--y);padding:2px 10px;border-radius:9px!important}
+.pkd-trio{position:relative;height:380px;margin-top:70px}
+.pkd-plat{position:absolute;left:50%;bottom:20px;width:92%;height:86px;transform:translateX(-50%);border:4px solid var(--n);border-radius:50%!important;background:radial-gradient(ellipse at 50% 35%,#fff7cf,var(--y) 60%,#e2a700);box-shadow:0 10px 0 var(--n)}
+.pkd-mon{position:absolute;bottom:58px;padding:0;border:0;background:none;cursor:pointer;animation:pkd-bob 2.8s ease-in-out infinite}
+.pkd-mon svg{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 0 rgba(26,35,80,.22))}
+.pkd-mon b{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:var(--n);color:#fff;padding:3px 9px;border-radius:999px!important}
+.pkd-bub{position:absolute;left:6%;top:64px;background:#fff;color:var(--n);border:3px solid var(--n);border-radius:14px!important;padding:7px 14px;font-weight:900;font-size:14px;box-shadow:4px 4px 0 var(--n);transform:rotate(-4deg)}
+.pkd-bub:after{content:"";position:absolute;left:58%;bottom:-10px;width:14px;height:14px;background:#fff;border:3px solid var(--n);border-top:0;border-left:0;transform:rotate(45deg)}
+@keyframes pkd-bob{50%{transform:translateY(-12px)}}
+.pkd-wave{position:absolute;left:0;bottom:-1px;width:100%;height:90px;display:block}
+.pkd-dex{position:relative;padding-bottom:70px}
+.pkd-dh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:-34px}
+.pkd-dh h2{margin:0;font-size:46px;line-height:1}
+.pkd-dh h2 em{font-style:normal;color:var(--r)}
+.pkd-dh p{margin:8px 0 0;font-weight:600;color:var(--m)}
+.pkd-party{display:flex;align-items:center;gap:12px;background:#fff;border:4px solid var(--n);border-radius:18px!important;padding:10px 14px;box-shadow:6px 6px 0 var(--n)}
+.pkd-party>b{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+#pkd-slots{display:flex;gap:6px}
+.pkd-slot{width:44px;height:44px;display:grid;place-items:center;padding:0;border:3px dashed #b7c3e6;border-radius:50%!important;background:#f3f6ff}
+.pkd-slot.pkd-on{border:3px solid var(--n);background:color-mix(in srgb,var(--sl) 40%,#fff);cursor:pointer;transition:.12s}
+.pkd-slot.pkd-on:hover{transform:scale(1.12) rotate(-6deg)}
+.pkd-slot svg{width:38px;height:36px}
+#pkd-pc{min-width:38px;text-align:right;font-size:16px}
+.pkd-fil{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:14px;background:var(--n);border-radius:20px!important;box-shadow:6px 6px 0 rgba(26,35,80,.28)}
+.pkd-fb{font:inherit;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 7px;color:#fff;background:#273270;border:3px solid #3e4c94;border-radius:999px!important;cursor:pointer;transition:.12s}
+.pkd-fb:hover{transform:translateY(-2px);border-color:#fff}
+.pkd-fb i,.pkd-ty em{font-style:normal;text-shadow:0 0 2px var(--n)}
+.pkd-fb i{width:26px;height:26px;display:grid;place-items:center;font-size:13px;background:var(--c);border:2px solid var(--n);border-radius:50%!important}
+.pkd-fb small{font-size:11px;font-weight:900;padding:1px 7px;background:rgba(255,255,255,.15);border-radius:999px!important}
+.pkd-fb.pkd-act{background:var(--c);color:var(--tc);border-color:#fff;box-shadow:0 0 0 3px var(--y);transform:translateY(-2px)}
+.pkd-fb.pkd-act:before{content:"\25B6";font-size:10px;margin-left:3px}
+.pkd-cnt{margin:18px 4px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
+.pkd-cnt b{color:var(--r)}
+.pkd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.pkd-card{position:relative;display:flex;flex-direction:column;background:#fff;border:4px solid var(--n);border-radius:22px!important;box-shadow:7px 7px 0 var(--n);overflow:hidden;transition:.18s}
+.pkd-card:hover{transform:translate(-3px,-4px) rotate(-.5deg);box-shadow:10px 11px 0 var(--n)}
+.pkd-card.pkd-off{display:none!important}
+.pkd-pop{animation:pkd-pop .4s cubic-bezier(.3,1.6,.5,1) both}
+.pkd-flash{animation:pkd-flash 1.3s ease}
+@keyframes pkd-pop{from{opacity:0;transform:scale(.86) translateY(12px)}}
+@keyframes pkd-flash{25%,60%{transform:scale(1.04);box-shadow:0 0 0 7px var(--y),9px 9px 0 7px var(--n)}}
+.pkd-top{display:flex;align-items:center;gap:8px;padding:9px 13px;color:#fff;background:linear-gradient(100deg,var(--t1),var(--t2));border-bottom:4px solid var(--n)}
+.pkd-no{font-size:11px;font-weight:900;background:var(--n);color:var(--y);padding:2px 7px;border-radius:7px!important}
+.pkd-name,.pkd-hp{text-shadow:2px 2px 0 var(--n),-1px -1px 0 var(--n),1px -1px 0 var(--n),-1px 1px 0 var(--n)}
+.pkd-name{flex:1;margin:0;font-size:18px}
+.pkd-hp{font-weight:900;font-size:21px}
+.pkd-hp small{font-size:11px;margin-right:2px}
+.pkd-port{position:relative;height:150px;margin:12px 12px 0;display:grid;place-items:center;overflow:hidden;border:3px solid var(--n);border-radius:16px!important;background:radial-gradient(ellipse 34% 11% at 50% 88%,rgba(255,255,255,.95) 98%,transparent),repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 8px,transparent 8px 16px),linear-gradient(160deg,color-mix(in srgb,var(--t1) 42%,#fff),color-mix(in srgb,var(--t2) 38%,#fff))}
+.pkd-port svg{width:150px;height:140px;margin-top:6px}
+.pkd-card:hover .pkd-port svg{animation:pkd-hop .55s ease-in-out infinite}
+@keyframes pkd-hop{50%{transform:translateY(-8px) rotate(-3deg)}}
+.pkd-in{background:#fff9df}
+.pkd-in .pkd-port:after{content:"\2605 PARTY";position:absolute;top:8px;right:8px;font-size:10px;font-weight:900;letter-spacing:.08em;background:var(--y);color:var(--n);border:2px solid var(--n);padding:2px 8px;border-radius:999px!important}
+.pkd-types{display:flex;gap:8px;padding:12px 12px 0}
+.pkd-ty{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px 4px 8px;background:var(--c);color:var(--tc);border:2.5px solid var(--n);border-radius:999px!important;box-shadow:2px 2px 0 var(--n)}
+.pkd-hpb{display:flex;align-items:center;gap:8px;margin:12px 12px 0;padding:5px 9px;background:var(--n);border-radius:12px!important}
+.pkd-hpb b{font-size:11px;color:var(--y)}
+.pkd-tr{flex:1;height:12px;overflow:hidden;background:#3b4579;border:2px solid #fff;border-radius:99px!important}
+.pkd-tr i{display:block;height:100%;width:0;background:var(--hc);border-radius:99px!important;transition:width .9s cubic-bezier(.2,.9,.3,1)}
+.pkd-hpb span{min-width:46px;text-align:right;font-size:11px;font-weight:800;color:#fff}
+.pkd-fl{margin:10px 13px 0;min-height:57px;font-size:13px;line-height:1.45;font-style:italic;color:var(--m)}
+.pkd-st{display:grid;gap:6px;margin:10px 12px 12px;padding:10px;background:#f2f5ff;border:2px solid #d5ddf5;border-radius:12px!important}
+.pkd-sr{display:grid;grid-template-columns:30px 1fr 22px;align-items:center;gap:8px;font-size:11px;font-weight:900}
+.pkd-sr span:last-child{text-align:right}
+.pkd-pips{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
+.pkd-pips i{height:9px;background:#dbe2f6;border-radius:3px!important}
+.pkd-pips i.pkd-f{background:var(--sc);box-shadow:inset 0 -2px 0 rgba(26,35,80,.25)}
+.pkd-add{font:inherit;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:auto 12px 14px;padding:10px;color:#fff;background:var(--r);border:3px solid var(--n);border-radius:12px!important;box-shadow:0 4px 0 var(--n);cursor:pointer;transition:.1s}
+.pkd-add:active{transform:translateY(3px);box-shadow:0 1px 0 var(--n)}
+.pkd-in .pkd-add{background:var(--y);color:var(--n)}
+.pkd-foot{background:var(--n);color:#c9d3f5;border-top:6px solid var(--y);padding:28px 0;font-size:13px}
+.pkd-foot .pkd-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.pkd-foot b{color:#fff;letter-spacing:.14em}
+.pkd-toast{position:fixed;left:50%;bottom:24px;z-index:60;max-width:calc(100vw - 32px);padding:12px 20px;font-weight:800;color:#fff;background:var(--n);border:3px solid var(--y);border-radius:16px!important;box-shadow:0 6px 0 rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translate(-50%,30px);transition:.3s cubic-bezier(.3,1.5,.5,1)}
+.pkd-toast.pkd-show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){.pkd-hin{grid-template-columns:1fr}.pkd-trio{height:280px;margin-top:10px}.pkd-wrap{padding:0 16px}.pkd-tag{font-size:16px}.pkd-dh h2{font-size:36px}.pkd-party{flex-wrap:wrap}}
+@media (max-width:420px){.pkd-slot{width:36px;height:36px}.pkd-slot svg{width:30px;height:28px}.pkd-bub{display:none}}
+</style>
+<header class="pkd-hero">
+<div class="pkd-wrap">
+<div class="pkd-brand pkd-h"><div class="pkd-orb"></div>LUMORA <span>FIELD DEX</span></div>
+<div class="pkd-hin">
+<div>
+<div class="pkd-chip">&#9733; New region unlocked &middot; fan-made</div>
+<h1 class="pkd-h pkd-title">LUMORA</h1>
+<div class="pkd-h pkd-rib">REGION</div>
+<p class="pkd-tag">Sun-bleached cliffs, glowing tide pools and thunder-cracked mesas. <b>Twelve brand-new critters</b> are waiting out there &mdash; pick a partner and start your journey.</p>
+<div class="pkd-cta">
+<button class="pkd-btn pkd-by" id="pkd-go">Explore the Dex &#9656;</button>
+<button class="pkd-btn pkd-bw" id="pkd-rand">&#127922; Random partner</button>
+</div>
+<div class="pkd-meta"><span><i>12</i>species</span><span><i>10</i>types</span><span><i>6</i>party slots</span></div>
+</div>
+<div class="pkd-trio" id="pkd-trio"></div>
+</div>
+</div>
+<svg class="pkd-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C220 84 470 4 730 30S1210 66 1440 22V90H0Z" fill="#1a2350"/><path d="M0 46C220 96 470 16 730 42S1210 78 1440 34V90H0Z" fill="#eaf2ff"/></svg>
+</header>
+<section class="pkd-wrap pkd-dex" id="pkd-dex">
+<div class="pkd-dh">
+<div>
+<h2 class="pkd-h">Field <em>Dex</em></h2>
+<p>Tap a type to filter the dex. Add up to six favourites to your party.</p>
+</div>
+<div class="pkd-party"><b>Party</b><div id="pkd-slots"></div><b id="pkd-pc">0/6</b></div>
+</div>
+<div class="pkd-fil" id="pkd-fil" role="toolbar" aria-label="Filter by type"></div>
+<div class="pkd-cnt" id="pkd-cnt"></div>
+<div class="pkd-grid" id="pkd-grid"></div>
+</section>
+<footer class="pkd-foot">
+<div class="pkd-wrap"><div class="pkd-orb"></div><b class="pkd-h">LUMORA FIELD DEX</b><span>An original, fan-made region. Every creature, name and drawing here is invented.</span></div>
+</footer>
+<div class="pkd-toast" id="pkd-toast" role="status" aria-live="polite"></div>
+<script>
+const root=document.getElementById('pkd-root');
+const $=s=>root.querySelector(s);
+const N='#1a2350';
+const T={fire:['Fire','#ff7a1a','🔥'],water:['Water','#3b8cff','💧'],grass:['Grass','#3fbf4f','🌿'],electric:['Electric','#ffcb05','⚡'],psychic:['Psychic','#ff4f8b','🔮'],ice:['Ice','#5ad1e6','❄️'],rock:['Rock','#b8954a','🪨'],ghost:['Ghost','#7357c9','👻'],fairy:['Fairy','#f79ad8','✨'],flying:['Flying','#8ea6ff','🪶']};
+const tc=t=>'water psychic ghost'.includes(t)?'#fff':N;
+const D=[
+['Cindercub','fire','rock',62,78,52,66,'Its head-flame burns brighter when it is happy. Packs of them nap on warm volcanic rocks.',{c:'#ff8a3d',b:'#ffe1a8',i:'#ffd36b',p:'pointy flame'}],
+['Tidalotl','water','fairy',70,55,68,58,'Hums bubble songs in tide pools. Its frills glow pink whenever a storm rolls in.',{c:'#5fb4ff',b:'#dff2ff',a:'#ff7fb0',p:'gill'}],
+['Sproutle','grass','fairy',74,50,72,45,'The sprout on its head follows the sun. One sneeze scatters clouds of glittering pollen.',{c:'#7fd36f',b:'#eaffd6',a:'#3fb34f',p:'sprout',e:1}],
+['Zaplet','electric','flying',48,60,38,92,'Charges its wings in thunderclouds. A flock of Zaplet can light up a whole village.',{c:'#ffd93b',b:'#fff6c4',a:'#ff9f1a',w:'#fff1a0',p:'wing bolt'}],
+['Pebblyn','rock','grass',85,64,90,22,'Grows a cozy coat of moss over the years. Hikers mistake sleeping Pebblyn for boulders.',{c:'#b9a37f',b:'#e8dcc6',a:'#5cbf4a',p:'round moss spots'}],
+['Shademoth','ghost','flying',56,58,50,80,'Flutters only on moonless nights. Its wing dust makes lanterns burn violet.',{c:'#7a5cd0',b:'#cbbcff',a:'#c79bff',p:'wing antenna'}],
+['Frostfin','ice','water',64,72,54,86,'Skims beneath frozen lakes at top speed. Its fin cuts perfect circles in solid ice.',{c:'#9fe6ff',b:'#f0fbff',a:'#3fb6e0',p:'sidefin fin'}],
+['Mindlet','psychic','fairy',58,70,48,74,'The gem on its forehead senses feelings. It drifts toward anyone who feels lonely.',{c:'#ff92c2',b:'#ffe1ef',a:'#8a5cff',p:'round gem'}],
+['Wispurr','ghost','fire',52,82,40,84,'A spirit cat that purrs in blue flame. Leave out warm milk, or it hides your keys.',{c:'#9d86f0',b:'#e0d6ff',i:'#ffb3e0',p:'pointy wisp',g:1}],
+['Voltusk','electric','rock',80,88,76,34,'Rams storm clouds with its stone horn to steal lightning. Its tusks crackle when grumpy.',{c:'#f2c230',b:'#fff0b3',a:'#c9ccd8',p:'horn tusk spots'}],
+['Breezel','flying','grass',60,54,46,88,'Rides spring winds between meadows, planting seeds wherever its leafy ears touch down.',{c:'#a8ecc0',b:'#f1fff6',a:'#4cc25a',w:'#ffffff',p:'wing leaf'}],
+['Glacimo','ice','psychic',76,62,82,40,'Its icy crown never melts, even in summer. It senses snowfall days before it arrives.',{c:'#e3f4ff',b:'#ffffff',i:'#9fdcff',a:'#8fdcff',p:'round cap'}]
+];
+const sh=(h,k)=>{const n=parseInt(h.slice(1),16);return '#'+[16,8,0].map(s=>{let v=n>>s&255;v=k<0?v*(1+k):v+(255-v)*k;return (Math.round(v)|256).toString(16).slice(1)}).join('')};
+const PT={
+pointy:[1,0,l=>`<path d="M40 62L28 16L62 46Z" fill="${l.c}"/><path d="M38 50L32 28L50 42Z" fill="${l.i}" stroke="none"/>`],
+round:[1,0,l=>`<circle cx="36" cy="48" r="13" fill="${l.c}"/><circle cx="35" cy="47" r="6.5" fill="${l.i}" stroke="none"/>`],
+bolt:[1,0,l=>`<path d="M44 56L24 34L36 31L20 10L52 36L40 37L54 50Z" fill="${l.a}"/>`],
+leaf:[1,0,l=>`<path d="M44 58C24 50 16 28 22 10C40 16 52 34 50 52Z" fill="${l.a}"/><path d="M46 52Q36 34 24 14" fill="none" stroke-width="2"/>`],
+gill:[1,0,l=>{const d='M36 66Q20 60 12 48M34 60Q24 48 24 34M38 74Q22 76 12 68';return `<path d="${d}" fill="none" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${l.a}" stroke-width="4" stroke-linecap="round"/>`}],
+antenna:[1,0,l=>`<path d="M52 50Q46 26 30 16" fill="none"/><circle cx="30" cy="16" r="6" fill="${l.a}"/>`],
+wing:[1,0,l=>`<path d="M36 74C14 44 0 64 6 82C12 98 30 94 38 86Z" fill="${l.w||l.a}"/>`],
+sidefin:[1,0,l=>`<path d="M32 82L8 70L14 96Z" fill="${l.a}"/>`],
+flame:[0,0,()=>`<path d="M60 16C72 28 75 40 68 54H52C45 42 49 32 55 25C56 32 58 33 60 16Z" fill="#ffcb05"/><path d="M60 32C66 40 66 47 63 54H57C54 47 56 40 60 32Z" fill="#ff5a1f" stroke="none"/>`],
+sprout:[0,0,l=>`<path d="M60 50V27" fill="none"/><path d="M60 28C50 14 34 18 34 26C42 36 54 34 60 28ZM60 28C70 14 86 18 86 26C78 36 66 34 60 28Z" fill="${l.a}"/>`],
+fin:[0,0,l=>`<path d="M44 54Q58 2 80 54Z" fill="${l.a}"/>`],
+horn:[0,0,l=>`<path d="M52 52L62 12L70 52Z" fill="${l.a}"/>`],
+cap:[0,0,l=>`<path d="M38 56L44 30L52 46L60 18L68 46L76 30L82 56Z" fill="${l.a}"/>`],
+gem:[0,1,l=>`<path d="M60 47L67 55L60 63L53 55Z" fill="${l.a}" stroke-width="2"/><circle cx="58" cy="53" r="1.6" fill="#fff" stroke="none"/>`],
+moss:[0,1,l=>`<path d="M36 58Q42 40 60 44Q78 40 84 58Q72 52 60 56Q48 52 36 58Z" fill="${l.a}"/>`],
+tusk:[1,1,()=>`<path d="M52 87Q44 85 45 76Q48 82 54 83Z" fill="#fff" stroke-width="2"/>`],
+spots:[0,1,l=>`<g fill="${sh(l.c,-.25)}" stroke="none"><circle cx="42" cy="58" r="3.5"/><circle cx="80" cy="60" r="3"/><circle cx="85" cy="82" r="2.5"/><circle cx="35" cy="84" r="2"/></g>`],
+wisp:[0,1,()=>`<path d="M100 24C109 35 109 45 102 51C95 51 91 46 93 40C94 35 98 33 100 24Z" fill="#7fd8ff"/>`]
+};
+function art(l){
+const mir=s=>s+`<g transform="matrix(-1 0 0 1 120 0)">${s}</g>`;
+let back='',top='';
+l.i=l.i||sh(l.c,.5);
+l.p.split(' ').forEach(k=>{const [m,z,f]=PT[k],s=m?mir(f(l)):f(l);if(z)top+=s;else back+=s});
+const ft=sh(l.c,-.18);
+const body=l.g
+?`<path d="M28 78A32 32 0 0 1 92 78V102q-5.33-8-10.67 0t-10.67 0t-10.67 0t-10.66 0t-10.67 0t-10.66 0Z" fill="${l.c}"/>`
+:`<ellipse cx="46" cy="101" rx="9" ry="6" fill="${ft}"/><ellipse cx="74" cy="101" rx="9" ry="6" fill="${ft}"/><ellipse cx="60" cy="74" rx="32" ry="28" fill="${l.c}"/><ellipse cx="60" cy="91" rx="18" ry="9" fill="${l.b}" stroke="none"/>`;
+const eye=x=>l.e
+?`<path d="M${x-6} 72Q${x} 62 ${x+6} 72" fill="none" stroke-width="3.2" stroke-linecap="round"/>`
+:`<ellipse cx="${x}" cy="70" rx="5.5" ry="7" fill="${N}" stroke="none"/><circle cx="${x+1.8}" cy="67" r="2.2" fill="#fff" stroke="none"/>`;
+return `<svg viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="107" rx="30" ry="4.5" fill="rgba(26,35,80,.18)"/><g stroke="${N}" stroke-width="3" stroke-linejoin="round">${back}${body}${top}${eye(48)}${eye(72)}<g fill="#ff6b8a" opacity=".55" stroke="none"><ellipse cx="38" cy="81" rx="5.5" ry="3.2"/><ellipse cx="82" cy="81" rx="5.5" ry="3.2"/></g><path d="M55 82Q60 87 65 82" fill="none" stroke-width="2.5" stroke-linecap="round"/></g></svg>`;
+}
+const pips=(v,c)=>{let s='';for(let k=0;k<10;k++)s+=`<i${k<Math.round(v/10)?' class="pkd-f"':''}></i>`;return `<div class="pkd-pips" style="--sc:${c}">${s}</div>`};
+const badge=t=>`<span class="pkd-ty" style="--c:${T[t][1]};--tc:${tc(t)}"><em>${T[t][2]}</em>${T[t][0]}</span>`;
+const grid=$('#pkd-grid'),fil=$('#pkd-fil'),cnt=$('#pkd-cnt'),slots=$('#pkd-slots'),toastEl=$('#pkd-toast');
+let party=[],filter='all',tt;
+grid.innerHTML=D.map((m,i)=>{
+const [n,a,b,hp,atk,def,spd,f,l]=m;
+const hc=hp>=60?'#3fd46a':hp>=45?'#ffc21a':'#ff4d4d';
+const stat=(k,v,c)=>`<div class="pkd-sr"><span>${k}</span>${pips(v,c)}<span>${v}</span></div>`;
+return `<article class="pkd-card" data-id="${i}" data-types="${a} ${b}" style="--t1:${T[a][1]};--t2:${T[b][1]};--hc:${hc}">
+<div class="pkd-top"><span class="pkd-no">No.${String(i+1).padStart(3,'0')}</span><h3 class="pkd-h pkd-name">${n}</h3><span class="pkd-hp"><small>HP</small>${hp}</span></div>
+<div class="pkd-port">${art(l)}</div>
+<div class="pkd-types">${badge(a)}${badge(b)}</div>
+<div class="pkd-hpb"><b>HP</b><div class="pkd-tr"><i data-w="${hp}"></i></div><span>${hp}/100</span></div>
+<p class="pkd-fl">${f}</p>
+<div class="pkd-st">${stat('ATK',atk,'#ff4d4d')}${stat('DEF',def,'#3b8cff')}${stat('SPD',spd,'#ffc21a')}</div>
+<button class="pkd-add" type="button">+ Add to party</button></article>`;
+}).join('');
+const counts={};D.forEach(m=>[m[1],m[2]].forEach(t=>counts[t]=-~counts[t]));
+const fb=(k,label,ic,n,c,t)=>`<button class="pkd-fb" type="button" data-f="${k}" style="--c:${c};--tc:${t}"><i>${ic}</i>${label}<small>${n}</small></button>`;
+fil.innerHTML=fb('all','All','★',D.length,'#ffcb05',N)+Object.keys(T).map(t=>fb(t,T[t][0],T[t][2],counts[t],T[t][1],tc(t))).join('');
+$('#pkd-trio').innerHTML='<div class="pkd-plat"></div>'+[[2,'3%','33%','0s'],[1,'64%','33%','.9s'],[0,'27%','46%','.45s']].map(([id,x,w,dl])=>`<button class="pkd-mon" type="button" data-jump="${id}" style="left:${x};width:${w};animation-delay:${dl}${id===0?';bottom:72px;z-index:2':''}">${art(D[id][8])}<b>#${String(id+1).padStart(3,'0')} ${D[id][0]}</b></button>`).join('')+'<div class="pkd-bub">Choose your partner!</div>';
+function apply(f,anim){
+filter=f;let n=0;
+fil.querySelectorAll('.pkd-fb').forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('pkd-act',on);b.setAttribute('aria-pressed',on)});
+grid.querySelectorAll('.pkd-card').forEach(c=>{
+const ok=f==='all'||c.dataset.types.split(' ').includes(f);
+c.classList.toggle('pkd-off',!ok);
+c.classList.remove('pkd-flash');
+if(ok&&anim){c.classList.remove('pkd-pop');void c.offsetWidth;c.style.animationDelay=(n*45)+'ms';c.classList.add('pkd-pop')}
+if(ok)n++;
+});
+cnt.innerHTML=`Showing <b>${n}</b> of ${D.length} &middot; ${f==='all'?'all types':T[f][2]+' '+T[f][0]+' type'}`;
+}
+function renderParty(){
+slots.innerHTML=Array.from({length:6},(_,k)=>{
+const id=party[k];
+if(id==null)return '<span class="pkd-slot"></span>';
+return `<button class="pkd-slot pkd-on" type="button" data-rm="${id}" title="Remove ${D[id][0]}" style="--sl:${T[D[id][1]][1]}">${art(D[id][8])}</button>`;
+}).join('');
+$('#pkd-pc').textContent=party.length+'/6';
+grid.querySelectorAll('.pkd-card').forEach(c=>{const on=party.includes(+c.dataset.id);c.classList.toggle('pkd-in',on);c.querySelector('.pkd-add').textContent=on?'★ In your party':'+ Add to party'});
+}
+function toast(msg){
+toastEl.textContent=msg;toastEl.classList.add('pkd-show');clearTimeout(tt);
+tt=setTimeout(()=>{if(root.isConnected)toastEl.classList.remove('pkd-show')},2300);
+}
+function toggle(id){
+const k=party.indexOf(id),n=D[id][0];
+if(k>-1){party.splice(k,1);toast(`👋 ${n} left your party`)}
+else if(party.length>=6){toast('🎒 Party is full! Tap a slot to free a spot.');return}
+else{party.push(id);toast(`★ ${n} joined your party! (${party.length}/6)`)}
+renderParty();
+}
+function jump(id){
+if(filter!=='all'&&D[id][1]!==filter&&D[id][2]!==filter)apply('all',false);
+const c=grid.querySelector(`[data-id="${id}"]`);
+c.scrollIntoView({behavior:'smooth',block:'center'});
+c.style.animationDelay='';c.classList.remove('pkd-pop','pkd-flash');void c.offsetWidth;c.classList.add('pkd-flash');
+}
+root.addEventListener('click',e=>{
+const t=e.target;let el;
+if(el=t.closest('.pkd-fb'))return apply(el.dataset.f,true);
+if(el=t.closest('.pkd-add'))return toggle(+el.closest('.pkd-card').dataset.id);
+if(el=t.closest('[data-rm]'))return toggle(+el.dataset.rm);
+if(el=t.closest('[data-jump]'))return jump(+el.dataset.jump);
+if(t.closest('#pkd-go'))return $('#pkd-dex').scrollIntoView({behavior:'smooth',block:'start'});
+if(t.closest('#pkd-rand')){const id=Math.floor(Math.random()*D.length);jump(id);toast(`🎲 A wild ${D[id][0]} wants to be your partner!`)}
+});
+toastEl.className='pkd-toast';
+apply('all',false);
+renderParty();
+void grid.offsetWidth;
+grid.querySelectorAll('.pkd-tr i').forEach(i=>{i.style.width=i.dataset.w+'%'});
+</script>
+</div>

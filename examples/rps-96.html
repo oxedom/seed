@@ -1,0 +1,366 @@
+<div id="rps-root" class="min-h-screen w-full overflow-x-hidden pb-12">
+<style>
+#rps-root{--imp:Impact,Haettenschweiler,"Arial Black",sans-serif;--rb:linear-gradient(90deg,#f00,#f80,#ff0,#0f0,#0ff,#36f,#f0f,#f00) 0 0/200% 100%;--bo:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;--bi:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a;font-family:"Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive;color:#fff;background:radial-gradient(circle at 23px 37px,#fff 1px,#0000 2px),radial-gradient(circle at 97px 141px,#fff 1px,#0000 2px),radial-gradient(circle at 161px 63px,#ffe98a 1.5px,#0000 2.5px),radial-gradient(circle at 51px 181px,#9fd8ff 1px,#0000 2px),radial-gradient(circle at 187px 117px,#fbf 1px,#0000 2px),radial-gradient(circle at 150px 250px,#fff 2px,#0000 3px) 0 0/330px 330px,radial-gradient(ellipse at 50% 0,#2a0a5e,#0000 70%) 0 0/100% 900px no-repeat,#00001a;background-size:200px 200px}
+.rps-w95{font:12px Tahoma,"MS Sans Serif","Microsoft Sans Serif",Geneva,Verdana,sans-serif;color:#000}
+.rps-out,.rps-btn{background:#c0c0c0;box-shadow:var(--bo)}
+.rps-in{box-shadow:var(--bi)}
+.rps-btn{color:#000;cursor:pointer}
+.rps-btn:active:not(:disabled){box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080}
+.rps-btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.rps-btn:disabled{cursor:wait;color:#808080;text-shadow:1px 1px #fff}
+.rps-emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.rps-marq{padding:3px;position:relative;z-index:1}
+.rps-marq>div{background:#000080;overflow:hidden;padding:6px 0;font-weight:700;font-size:16px}
+#rps-track{display:flex;width:max-content;animation:rps-scroll 34s linear infinite}
+#rps-track>span{white-space:nowrap;padding-right:48px}
+.rps-y{color:#ff0}.rps-c{color:#0ff}.rps-m{color:#f6f}.rps-g{color:#3f3}
+@keyframes rps-scroll{to{transform:translateX(-50%)}}
+.rps-checker{height:14px;background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/14px 14px}
+.rps-rainbow{height:6px;background:var(--rb);animation:rps-hue 3s linear infinite}
+@keyframes rps-hue{to{background-position:200% 0}}
+.rps-wordart{font:900 clamp(40px,7.4vw,70px)/.95 var(--imp);letter-spacing:.03em;text-transform:uppercase;transform:skewY(-3deg);filter:drop-shadow(2px 2px 0 #5a0090) drop-shadow(2px 2px 0 #5a0090) drop-shadow(2px 2px 0 #2a0048) drop-shadow(4px 6px 0 #0008)}
+.rps-wa,.rps-r-win{display:inline-block;background:var(--rb);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:rps-hue 5s linear infinite}
+.rps-wa{-webkit-text-stroke:1.5px #12002a;padding:0 .04em}
+.rps-sub{margin-top:14px;font-size:17px;font-weight:700;color:#ff0;text-shadow:2px 2px #c0f}
+.rps-blink,.rps-tw,.rps-badge{animation:rps-blink 1s steps(1,end) infinite}
+@keyframes rps-blink{50%{opacity:0}}
+.rps-tw{position:absolute;font-style:normal;font-size:18px;animation-duration:1.4s;text-shadow:0 0 8px #9cf}
+.rps-new{position:absolute;left:3%;top:34px;width:92px;height:92px;align-items:center;justify-content:center;background:#e00;color:#ff0;font:900 22px var(--imp);transform:rotate(-14deg);clip-path:polygon(100% 50%,87% 60%,93% 75%,77% 77%,75% 93%,60% 87%,50% 100%,40% 87%,25% 93%,23% 77%,7% 75%,13% 60%,0 50%,13% 40%,7% 25%,23% 23%,25% 7%,40% 13%,50% 0,60% 13%,75% 7%,77% 23%,93% 25%,87% 40%);animation:rps-pulse .8s ease-in-out infinite alternate}
+@keyframes rps-pulse{to{transform:rotate(-6deg) scale(1.12)}}
+.rps-title{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;display:flex;align-items:center;gap:5px;padding:3px 3px 3px 5px;margin:3px 3px 0}
+.rps-tb{width:18px;height:16px;position:relative;flex:none;font:700 14px/16px Tahoma,sans-serif}
+.rps-tb i{position:absolute;left:4px;bottom:3px;width:7px;height:2px;background:#000}
+.rps-tb .rps-gmax{left:3px;top:2px;width:11px;height:10px;background:none;border:1px solid #000;border-top-width:2px}
+.rps-menu{display:flex;gap:2px;padding:3px 5px 2px}
+.rps-menu span{padding:1px 6px;cursor:default}
+.rps-menu span:hover{background:#000080;color:#fff}
+.rps-slbl{font-weight:700;font-size:11px;text-align:center;margin-bottom:2px;letter-spacing:1px}
+.rps-led{background:#000;font:700 26px/1 "Courier New",monospace;letter-spacing:3px;text-align:center;padding:7px 4px 6px;text-shadow:0 0 7px currentColor}
+.rps-pane,.rps-screen{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.rps-pane{min-height:156px;padding:26px 6px 10px;background:#008080 radial-gradient(#0aa 1px,#0000 1.5px) 0 0/6px 6px}
+.rps-tag,.rps-badge{position:absolute;top:5px;left:5px;background:#000080;color:#fff;font-weight:700;font-size:11px;padding:1px 5px}
+.rps-badge{display:none;left:auto;right:5px;background:#ff0;color:#c00;animation-duration:.6s}
+.rps-won{outline:4px dashed #ff0;outline-offset:-9px;animation:rps-ants .5s steps(1,end) infinite}
+@keyframes rps-ants{50%{outline-color:#f0f}}
+.rps-won .rps-badge{display:block}
+.rps-hand{display:inline-block;font-size:76px;line-height:1.05;filter:drop-shadow(3px 4px 0 #0006)}
+.rps-lost .rps-hand{filter:grayscale(1) brightness(.7)}
+.rps-flip{transform:scaleX(-1)}
+.rps-mname{margin-top:4px;font-weight:700;font-size:13px;letter-spacing:2px;color:#fff;text-shadow:1px 1px #000}
+.rps-idle{animation:rps-bob 1.6s ease-in-out infinite}
+@keyframes rps-bob{50%{transform:translateY(-6px)}}
+.rps-pump{animation:rps-pump .42s ease-in}
+@keyframes rps-pump{45%{transform:translateY(-30px) rotate(-14deg)}}
+.rps-pop{animation:rps-pop .5s cubic-bezier(.2,1.7,.4,1)}
+@keyframes rps-pop{from{transform:scale(.2) rotate(-35deg)}}
+.rps-count,.rps-result{font:30px/1.1 var(--imp);letter-spacing:1px;white-space:nowrap}
+.rps-count{font-size:26px;color:#ff0;-webkit-text-stroke:1px #000;text-shadow:3px 3px #f0f,5px 5px #000}
+.rps-count.rps-shoot{font-size:38px;color:#fff;text-shadow:3px 3px #f00,6px 6px #000}
+.rps-cpop{animation:rps-cpop .4s ease-out}
+@keyframes rps-cpop{from{transform:scale(2.2);opacity:0}60%{transform:scale(.92);opacity:1}}
+.rps-screen{background:#000;min-height:72px;padding:8px}
+.rps-result{display:inline-block;white-space:normal}
+.rps-r-idle{color:#0ff}.rps-r-wait{color:#888}.rps-r-draw{color:#ff0}
+.rps-r-win{animation-duration:1s;font-size:36px}
+.rps-r-lose{color:#f33;animation:rps-shake .35s 2}
+.rps-why{font-size:13px;color:#ddd;margin-top:2px}
+.rps-move{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 10px;box-shadow:inset -2px -2px #0a0a0a,inset 2px 2px #fff,inset -4px -4px #808080,inset 4px 4px #dfdfdf}
+.rps-move:active:not(:disabled){box-shadow:inset 2px 2px #0a0a0a,inset -2px -2px #fff,inset 4px 4px #808080,inset -4px -4px #dfdfdf}
+.rps-move:active:not(:disabled)>*{transform:translate(1px,1px)}
+.rps-emo{font-size:46px;line-height:1.1;transition:transform .15s}
+.rps-move:hover:not(:disabled) .rps-emo{transform:scale(1.15) rotate(-10deg)}
+.rps-move:disabled .rps-emo{filter:grayscale(1);opacity:.45}
+.rps-mlbl{font:700 17px "Comic Sans MS","Comic Neue",cursive;letter-spacing:1px}
+.rps-fs{border:1px solid #808080;box-shadow:inset 1px 1px #fff,1px 1px #fff;padding:6px 8px 8px;min-width:0}
+.rps-fs>legend{padding:0 3px;margin-left:2px}
+.rps-log{background:#fff;height:120px;overflow:hidden;padding:2px}
+.rps-log li{display:flex;justify-content:space-between;gap:8px;padding:1px 4px;line-height:17px}
+.rps-l-win b{color:#080}.rps-l-lose b{color:#c00}.rps-l-draw b{color:#880}.rps-l-none{color:#808080}
+.rps-log li:first-child:not(.rps-l-none){background:#000080;color:#fff}
+.rps-log li:first-child b{color:#ff0}
+.rps-sb{display:flex;gap:2px;padding:2px 3px 3px}
+.rps-sb>div{box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;padding:2px 6px;white-space:nowrap}
+.rps-shake{animation:rps-shake .35s}
+@keyframes rps-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(5px)}}
+.rps-box,.rps-ring{border:4px ridge #c0c0c0;background:#000030e0;padding:10px;text-align:center}
+.rps-h{font-weight:700;color:#0f0;font-size:14px}
+.rps-odo{display:inline-flex;gap:2px;padding:3px;background:#222;border:2px inset #777;margin:6px 0 4px}
+.rps-odo b{width:19px;font:700 21px/30px "Courier New",monospace;background:linear-gradient(#fff3,#fff3) center/100% 1px no-repeat,linear-gradient(#555,#000 45%,#000 55%,#555)}
+.rps-odo b:last-child{background-image:linear-gradient(#fff3,#fff3),linear-gradient(#a00,#400 45%,#400 55%,#a00)}
+.rps-uc{background:#ffd800;color:#000;border:3px solid #000}
+.rps-stripes{height:12px;background:linear-gradient(-45deg,#000 25%,#ffd800 0 50%,#000 0 75%,#ffd800 0) 0 0/24px 24px;animation:rps-stripe 1s linear infinite}
+@keyframes rps-stripe{to{background-position:24px 0}}
+.rps-uc>div:nth-child(2){display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 4px 5px;font:900 14px/1.1 var(--imp);letter-spacing:1px}
+.rps-dig{display:inline-block;font-size:28px;transform-origin:50% 90%;animation:rps-dig .45s ease-in-out infinite alternate}
+@keyframes rps-dig{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+.rps-link{color:#0ff;text-decoration:underline;text-align:left}
+.rps-link:hover{color:#ff0}
+.rps-88{width:88px;height:31px;display:inline-flex;align-items:center;justify-content:center;gap:3px;font:700 9px/1.1 Verdana,sans-serif;text-transform:uppercase;border:1px solid #000;box-shadow:inset 1px 1px #fff8,inset -1px -1px #0008}
+.rps-ring{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:14px;padding:6px 8px;background:#000080}
+#rps-sparks{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.rps-spark{position:absolute;font-size:15px;margin:-8px 0 0 -5px;animation:rps-fall .8s ease-in forwards;text-shadow:0 0 6px currentColor}
+@keyframes rps-fall{to{transform:translate(var(--dx),44px) scale(.2) rotate(200deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#rps-root *{animation-iteration-count:1!important}}
+</style>
+
+<div class="rps-marq rps-out"><div class="rps-in"><div id="rps-track">
+<span>★彡 <span class="rps-y">WELCOME 2 MY ROCK PAPER SCISSORS HOMEPAGE!!!</span> 彡★ <span class="rps-c">You are the COOLEST surfer on the Information Superhighway</span> ★ <span class="rps-m">Now with 100% MORE scissors!!</span> ★ <span class="rps-g">Press R, P or S on ur keyboard 4 instant battle</span> ★ <span class="rps-y">Sign my guestbook!!!</span> ★ <span class="rps-c">Best viewed in Netscape Navigator 3.0 @ 800x600</span> ★ <span class="rps-m">The CPU runs on a Pentium 133 w/ 16MB RAM. FEAR IT.</span> ★</span>
+</div></div></div>
+<div class="rps-checker"></div>
+
+<header class="relative max-w-[980px] mx-auto px-4 pt-7 pb-5 text-center">
+  <div class="rps-new hidden lg:flex" aria-hidden="true">NEW!</div>
+  <i class="rps-tw" style="left:18%;top:22px" aria-hidden="true">✦</i>
+  <i class="rps-tw" style="left:24%;top:150px;animation-delay:.5s" aria-hidden="true">✧</i>
+  <i class="rps-tw" style="left:73%;top:120px;animation-delay:.9s" aria-hidden="true">✦</i>
+  <h1 class="rps-wordart"><span class="rps-wa">Rock Paper</span><br><span class="rps-wa rps-wa2">Scissors '96</span></h1>
+  <p class="rps-sub"><span class="rps-blink">~*~</span> The #1 Hand Game on the Information Superhighway <span class="rps-blink">~*~</span></p>
+</header>
+<div class="rps-rainbow"></div>
+
+<main class="max-w-[980px] mx-auto px-4 mt-5 grid gap-5 lg:grid-cols-[220px_1fr] items-start">
+  <section id="rps-window" class="rps-out rps-w95 min-w-0" aria-label="Rock Paper Scissors game">
+    <div class="rps-title">
+      <span class="rps-emoji" aria-hidden="true">✊</span>
+      <span class="truncate">RPS96.EXE - Rock Paper Scissors Deluxe</span>
+      <span class="ml-auto flex">
+        <button class="rps-btn rps-tb" data-rps-tb="min" aria-label="Minimize"><i class="rps-gmin"></i></button>
+        <button class="rps-btn rps-tb" data-rps-tb="max" aria-label="Maximize"><i class="rps-gmax"></i></button>
+        <button class="rps-btn rps-tb ml-[2px]" data-rps-tb="close" aria-label="Close">×</button>
+      </span>
+    </div>
+    <div class="rps-menu" aria-hidden="true"><span><u>G</u>ame</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+    <div class="px-3 pt-2 pb-3 flex flex-col gap-3">
+      <div class="grid grid-cols-4 gap-2">
+        <div><div class="rps-slbl">WINS</div><div id="rps-w" class="rps-in rps-led" style="color:#39ff14">000</div></div>
+        <div><div class="rps-slbl">LOSSES</div><div id="rps-l" class="rps-in rps-led" style="color:#ff3b3b">000</div></div>
+        <div><div class="rps-slbl">DRAWS</div><div id="rps-d" class="rps-in rps-led" style="color:#ffd800">000</div></div>
+        <div><div class="rps-slbl">ROUND</div><div id="rps-r" class="rps-in rps-led" style="color:#3cf">000</div></div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-[1fr_180px_1fr] gap-2">
+        <div id="rps-pane-p" class="rps-pane rps-in"><span class="rps-tag">YOU</span><span class="rps-badge">★ WINNER ★</span><span id="rps-hand-p" class="rps-hand rps-emoji rps-idle">✊</span><span id="rps-name-p" class="rps-mname">???</span></div>
+        <div class="col-span-2 sm:col-span-1 order-first sm:order-none flex items-center justify-center py-1"><div id="rps-count" class="rps-count">VS</div></div>
+        <div id="rps-pane-c" class="rps-pane rps-in"><span class="rps-tag">CPU<span class="hidden sm:inline"> · Pentium 133</span></span><span class="rps-badge">★ WINNER ★</span><span class="rps-flip inline-block"><span id="rps-hand-c" class="rps-hand rps-emoji rps-idle">✊</span></span><span id="rps-name-c" class="rps-mname">???</span></div>
+      </div>
+      <div class="rps-screen rps-in" aria-live="polite"><div id="rps-resw"><div id="rps-result" class="rps-result rps-r-idle">Pick your weapon!!</div><div id="rps-why" class="rps-why">Click a hand below, or press R, P or S</div></div></div>
+      <div id="rps-moves" class="grid grid-cols-3 gap-3">
+        <button class="rps-btn rps-move" data-rps-move="rock" aria-label="Rock"><span class="rps-emo rps-emoji">✊</span><span class="rps-mlbl"><u>R</u>OCK</span></button>
+        <button class="rps-btn rps-move" data-rps-move="paper" aria-label="Paper"><span class="rps-emo rps-emoji">✋</span><span class="rps-mlbl"><u>P</u>APER</span></button>
+        <button class="rps-btn rps-move" data-rps-move="scissors" aria-label="Scissors"><span class="rps-emo rps-emoji">✌️</span><span class="rps-mlbl"><u>S</u>CISSORS</span></button>
+      </div>
+      <div class="grid sm:grid-cols-[1fr_200px] gap-3">
+        <fieldset class="rps-fs"><legend>Battle Log</legend><ol id="rps-log" class="rps-log rps-in"></ol></fieldset>
+        <fieldset class="rps-fs flex flex-col gap-2"><legend>Control Panel</legend>
+          <button id="rps-reset" class="rps-btn px-3 py-[6px] font-bold">🗑️ Reset Score</button>
+          <div>CPU brain: <b>Math.random()</b></div>
+          <div>Best streak: <b id="rps-best">0</b></div>
+          <div class="text-[11px] text-[#404040]">Keys: R · P · S</div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="rps-sb"><div id="rps-status" class="flex-1 min-w-0 overflow-hidden text-ellipsis">Ready.</div><div id="rps-rate">Win rate: --</div><div id="rps-streak">Streak: 0</div></div>
+  </section>
+
+  <aside class="lg:order-first flex flex-col gap-4">
+    <div class="rps-box">
+      <div class="rps-h">You are visitor number</div>
+      <div class="rps-odo" aria-label="000142"><b>0</b><b>0</b><b>0</b><b>1</b><b>4</b><b>2</b></div>
+      <div class="text-[11px] text-[#ccc]">since April 1, 1996</div>
+    </div>
+    <div class="rps-uc" role="img" aria-label="Under construction">
+      <div class="rps-stripes"></div>
+      <div><span class="rps-dig rps-emoji">👷</span><div><span class="rps-blink">UNDER</span><br>CONSTRUCTION</div><span class="rps-emoji text-[22px]">🚧</span></div>
+      <div class="rps-stripes"></div>
+    </div>
+    <div class="rps-box">
+      <div class="rps-h text-center mb-2">~ My KoOl LiNkS ~</div>
+      <ul class="space-y-1 text-[14px] text-left">
+        <li>💾 <button class="rps-link" data-rps-msg="Downloading dancing_baby.avi (2.1 MB)... ETA 47 minutes at 14.4k">Dancing Baby .AVI</button> <span class="rps-blink text-[#f33] text-[11px] font-bold">NEW!</span></li>
+        <li>🏀 <button class="rps-link" data-rps-msg="Space Jam site loading... please wait... still loading...">Space Jam Fan Page</button></li>
+        <li>🐣 <button class="rps-link" data-rps-msg="Your Tamagotchi got hungry while you were browsing. :(">Tamagotchi Club</button></li>
+        <li>🎹 <button class="rps-link" data-rps-msg="Now playing: canyon.mid (in your imagination)">My Fave MIDIs</button></li>
+      </ul>
+    </div>
+    <div class="rps-box">
+      <div class="rps-h mb-2">Awards &amp; Badges</div>
+      <div class="grid grid-cols-2 gap-1 justify-items-center">
+        <span class="rps-88" style="background:linear-gradient(#123a9a,#000);color:#fff"><b style="font-size:16px;color:#7cf">N</b>Netscape<br>Now! 3.0</span>
+        <span class="rps-88" style="background:#fff;color:#000080">Made with<br>Notepad</span>
+        <span class="rps-88" style="background:#000;color:#0f0">Best viewed<br>800 x 600</span>
+        <span class="rps-88" style="background:linear-gradient(#ff0,#f90);color:#c00">HTML 3.2<br>Certified!</span>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="max-w-[980px] mx-auto px-4 mt-8 text-center">
+  <div class="rps-rainbow"></div>
+  <div class="mt-5 flex flex-wrap justify-center gap-3 rps-w95">
+    <button class="rps-btn px-4 py-[6px] font-bold" data-rps-msg="guestbook.cgi is down. The webmaster's mom picked up the phone line.">📖 Sign my Guestbook!</button>
+    <button class="rps-btn px-4 py-[6px] font-bold" data-rps-msg="Your e-mail is queued. AOL will deliver it sometime this week.">📧 E-mail the Webmaster</button>
+  </div>
+  <div class="rps-ring rps-w95">
+    <button class="rps-btn px-2 py-[3px]" data-rps-msg="Connecting to previous site at 14.4 kbps...">◄ Prev</button>
+    <span class="text-white font-bold px-1">🖐️ The Hand Games WebRing 🖐️</span>
+    <button class="rps-btn px-2 py-[3px]" data-rps-msg="Random site: Bob's Thumb Wrestling Page (404 Not Found)">Random</button>
+    <button class="rps-btn px-2 py-[3px]" data-rps-msg="Connecting to next site at 14.4 kbps... ETA: 3 hours">Next ►</button>
+  </div>
+  <p class="mt-4 text-[13px] text-[#bbb]">© 1996 xX_RpS_MaStEr_Xx · Last updated 11/29/96 · Made in Notepad on a Pentium 75</p>
+  <p id="rps-fmsg" class="mt-2 min-h-[20px] text-[13px] text-[#ff0]" aria-live="polite"></p>
+</footer>
+
+<div id="rps-sparks" aria-hidden="true"></div>
+
+<script>
+(() => {
+const root = (document.currentScript && document.currentScript.closest('#rps-root')) || document.getElementById('rps-root');
+if (!root) return;
+const $ = id => root.querySelector('#rps-' + id);
+const M = {
+  rock: { e: '✊', n: 'Rock', b: 'scissors', v: 'smashes' },
+  paper: { e: '✋', n: 'Paper', b: 'rock', v: 'covers' },
+  scissors: { e: '✌️', n: 'Scissors', b: 'paper', v: 'cut' }
+};
+const KEYS = Object.keys(M);
+const TAUNT = {
+  win: ['Radical! You rule, dude! 🤘', 'Booyah! Phat victory!', 'You da bomb!'],
+  lose: ['CPU says: Talk to the hand! ✋', 'As if! The CPU wins this one.', 'Psych! Better luck next time.'],
+  draw: ["Whatever. It's a draw.", 'Jinx! Great minds think alike.', 'Draw! The CPU is reading your mind...']
+};
+const TB = {
+  min: "Minimize?! You can't escape the CPU that easily.",
+  max: 'Already maximized to a glorious 640x480.',
+  close: 'RPS96.EXE has performed an illegal operation... j/k! Keep playing.'
+};
+const STEPS = ['ROCK...', 'PAPER...', 'SCISSORS...', 'SHOOT!'];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const pad = n => String(n).padStart(3, '0');
+const btns = [...root.querySelectorAll('[data-rps-move]')];
+const pPane = $('pane-p'), cPane = $('pane-c'), pHand = $('hand-p'), cHand = $('hand-c'), hands = [pHand, cHand];
+const countEl = $('count'), resEl = $('result');
+let S, busy = false, token = 0, lastBtn = null;
+
+// marquee: second copy makes the CSS loop seamless (rebuilt, never appended)
+const track = $('track'), first = track.querySelector(':scope > span'), dup = first.cloneNode(true);
+dup.setAttribute('aria-hidden', 'true');
+track.replaceChildren(first, dup);
+
+const restart = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+const status = t => { $('status').textContent = t; };
+const outcome = cls => [pPane, cPane].forEach((p, i) => { p.classList.remove('rps-won', 'rps-lost'); if (cls) p.classList.add(cls[i]); });
+function lock(on) {
+  busy = on;
+  btns.forEach(b => { b.disabled = on; });
+  $('moves').setAttribute('aria-busy', on);
+}
+function setHand(el, mv) {
+  el.textContent = mv ? M[mv].e : '✊';
+  $(el === pHand ? 'name-p' : 'name-c').textContent = mv ? M[mv].n.toUpperCase() : '???';
+}
+function setResult(kind, text, why) {
+  resEl.className = 'rps-result rps-r-' + kind;
+  resEl.textContent = text;
+  $('why').textContent = why;
+  restart($('resw'), 'rps-cpop');
+}
+function render() {
+  ['w', 'l', 'd'].forEach(k => { $(k).textContent = pad(S[k]); });
+  $('r').textContent = pad(S.round);
+  $('rate').textContent = 'Win rate: ' + (S.round ? Math.round(S.w / S.round * 100) + '%' : '--');
+  $('streak').textContent = 'Streak: ' + S.streak + (S.streak >= 3 ? ' 🔥' : '');
+  $('best').textContent = S.best;
+  $('log').innerHTML = S.log.length
+    ? S.log.map(x => `<li class="rps-l-${x.k}"><span>#${x.n}&nbsp; ${M[x.p].e} vs ${M[x.c].e}</span><b>${x.k.toUpperCase()}</b></li>`).join('')
+    : '<li class="rps-l-none">(no battles yet... click a hand!)</li>';
+}
+function reset() {
+  token++;
+  S = { w: 0, l: 0, d: 0, round: 0, streak: 0, best: 0, log: [] };
+  lock(false); outcome();
+  hands.forEach(h => { h.classList.remove('rps-pump', 'rps-pop'); h.classList.add('rps-idle'); setHand(h); });
+  countEl.className = 'rps-count'; countEl.textContent = 'VS';
+  setResult('idle', 'Pick your weapon!!', 'Click a hand below, or press R, P or S');
+  render();
+}
+function play(mv, btn) {
+  if (busy || !M[mv]) return;
+  const my = ++token;
+  lastBtn = btn || btns.find(b => b.dataset.rpsMove === mv);
+  lock(true); outcome();
+  hands.forEach(h => { h.classList.remove('rps-idle', 'rps-pop'); setHand(h); });
+  setResult('wait', '. . .', 'The CPU is thinking really hard...');
+  status('Battle in progress...');
+  let i = 0;
+  (function tick() {
+    if (!root.isConnected || my !== token) return;
+    const shoot = i === STEPS.length - 1;
+    countEl.textContent = STEPS[i];
+    countEl.className = 'rps-count' + (shoot ? ' rps-shoot' : '');
+    restart(countEl, 'rps-cpop');
+    if (shoot) return resolve(mv);
+    hands.forEach(h => restart(h, 'rps-pump'));
+    i++;
+    setTimeout(tick, 460);
+  })();
+}
+function resolve(mv) {
+  const cpu = pick(KEYS);
+  const k = mv === cpu ? 'draw' : M[mv].b === cpu ? 'win' : 'lose';
+  hands.forEach(h => h.classList.remove('rps-pump'));
+  setHand(pHand, mv); setHand(cHand, cpu);
+  hands.forEach(h => restart(h, 'rps-pop'));
+  S.round++; S[k[0]]++;
+  if (k === 'win') { S.streak++; S.best = Math.max(S.best, S.streak); outcome(['rps-won', 'rps-lost']); }
+  if (k === 'lose') { S.streak = 0; outcome(['rps-lost', 'rps-won']); }
+  const W = k === 'lose' ? cpu : mv, L = k === 'lose' ? mv : cpu;
+  setResult(k, k === 'win' ? 'YOU WIN!!!' : k === 'lose' ? 'YOU LOSE :(' : 'DRAW!',
+    k === 'draw' ? `Both picked ${M[mv].e} ${M[mv].n}` : `${M[W].e} ${M[W].n} ${M[W].v} ${M[L].e} ${M[L].n}`);
+  S.log = [{ n: S.round, p: mv, c: cpu, k }, ...S.log].slice(0, 6);
+  render();
+  status(pick(TAUNT[k]));
+  lock(false);
+  const a = document.activeElement;
+  if (lastBtn && (!a || a === document.body)) lastBtn.focus({ preventScroll: true });
+}
+
+root.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t || !root.contains(t)) return;
+  const d = t.dataset;
+  if (d.rpsMove) play(d.rpsMove, t);
+  else if (t.id === 'rps-reset') { reset(); status('Score reset. Fresh start, dude!'); }
+  else if (d.rpsTb) { status(TB[d.rpsTb]); restart($('window'), 'rps-shake'); }
+  else if (d.rpsMsg) (t.closest('footer') ? $('fmsg') : $('status')).textContent = d.rpsMsg;
+});
+
+function onKey(e) {
+  if (!root.isConnected) return document.removeEventListener('keydown', onKey);
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const t = e.target;
+  if (t && t.closest && t.closest('input,textarea,select,[contenteditable],#control-modal,#settings-modal')) return;
+  const mv = { r: 'rock', p: 'paper', s: 'scissors' }[(e.key || '').toLowerCase()];
+  if (mv) { e.preventDefault(); play(mv); }
+}
+document.addEventListener('keydown', onKey);
+
+// sparkle cursor trail; sparks live inside root so they vanish with it
+const sparks = $('sparks'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastSpark = 0;
+sparks.innerHTML = '';
+root.addEventListener('pointermove', e => {
+  const now = performance.now();
+  if (calm || e.pointerType !== 'mouse' || now - lastSpark < 45 || sparks.childElementCount > 24) return;
+  lastSpark = now;
+  const s = document.createElement('span');
+  s.className = 'rps-spark';
+  s.textContent = pick(['✦', '★', '✧', '*']);
+  s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;color:${pick(['#ff0', '#0ff', '#f0f', '#3f3', '#fff', '#f80'])};--dx:${Math.round(Math.random() * 40 - 20)}px`;
+  s.addEventListener('animationend', () => s.remove());
+  sparks.appendChild(s);
+});
+
+reset();
+status('Ready. Welcome, visitor #000142!');
+})();
+</script>
+</div>

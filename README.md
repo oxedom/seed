@@ -13,6 +13,7 @@ Type a description, and a configurable LLM (Claude, OpenAI, any OpenAI-compatibl
 - **URL-encoded state** — the full page is gzip-compressed and base64url-encoded into `?s=`, so any page can be shared or restored by link alone — no server, no storage
 - **Floating control panel** — regenerate, copy share URL, configure, or reset — draggable and survives every generation
 - **Self-modifying** — generated pages can trigger their own regeneration via `window.regenerate(prompt)`
+- **Precomputed presets** — the four preset prompts ship with a precomputed result inlined as `?s=` state, so clicking one and hitting generate works instantly with no API key. Sources live in `examples/`; run `node examples/build.mjs` after editing them
 
 ## providers
 
