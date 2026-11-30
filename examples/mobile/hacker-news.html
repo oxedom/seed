@@ -1,0 +1,200 @@
+<div id="hn-root" class="min-h-screen">
+<style>
+#hn-root{background:#f6f6ef;color:#828282;font:14px/1.4 Verdana,Geneva,sans-serif;text-align:left;overflow-x:hidden;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}
+#hn-root *,#hn-root *:before,#hn-root *:after{box-sizing:border-box}
+#hn-main{width:100%;max-width:100%;background:#f6f6ef}
+#hn-root a{color:#000;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:rgba(255,102,0,.15)}
+.hn-hd{background:#ff6600;color:#000}
+.hn-hd-top{display:flex;align-items:center;gap:8px;padding:4px 10px;min-height:48px}
+.hn-y-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-right:4px}
+.hn-y{display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border:1.5px solid #fff;background:#f60;color:#fff;font:bold 15px/1 Verdana,Geneva,sans-serif}
+.hn-hnname{font-size:16px;font-weight:700;color:#000;letter-spacing:-.01em}
+.hn-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;padding:0 6px;border-top:1px solid rgba(255,255,255,.24);font-size:13px}
+.hn-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 8px;color:#222}
+.hn-nav a.hn-sel{color:#fff;font-weight:700}
+.hn-nav a:active{background:rgba(0,0,0,.08)}
+.hn-list{list-style:none;margin:0;padding:4px 0 8px}
+.hn-row{display:flex;align-items:flex-start;padding:6px 10px 2px 2px;border-bottom:1px solid #ecece3}
+.hn-left{display:flex;align-items:flex-start;flex:none}
+.hn-rank{min-width:28px;padding-top:12px;text-align:right;font-size:13px;color:#828282;font-variant-numeric:tabular-nums}
+.hn-up{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none}
+.hn-up:active{background:rgba(0,0,0,.06)}
+.hn-votearrow{width:14px;height:14px;background:#8c8c8c;clip-path:polygon(50% 10%,100% 90%,0 90%)}
+.hn-nosee{visibility:hidden;pointer-events:none}
+.hn-body{flex:1;min-width:0;padding-top:6px}
+.hn-titleline{font-size:15px;line-height:1.38;overflow-wrap:anywhere}
+.hn-titleline a{display:flex;align-items:center;min-height:44px;padding:4px 0;color:#000}
+.hn-titleline a.hn-v{color:#828282}
+.hn-subline{margin-top:2px;font-size:12px;color:#828282;line-height:1.35}
+.hn-subline a{color:#828282}
+.hn-acts{display:flex;flex-wrap:wrap;align-items:center;margin-left:-8px}
+.hn-acts a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 8px;font-size:12px;color:#6f6f6f}
+.hn-acts a:active{background:rgba(0,0,0,.05)}
+.hn-acts .hn-sitestr{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hn-empty{padding:20px 16px;font-size:14px;color:#828282}
+.hn-more-wrap{padding:6px 12px 10px}
+.hn-morelink{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 10px;font-size:14px;font-weight:700;color:#000}
+.hn-foot{padding:12px 12px 24px;border-top:2px solid #ff6600;text-align:center}
+.hn-yclinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;font-size:12px}
+.hn-yclinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 8px;color:#6f6f6f}
+.hn-search{display:flex;align-items:center;gap:8px;max-width:340px;margin:8px auto 0}
+.hn-search input{flex:1;min-width:0;min-height:44px;font:16px/1.2 monospace;color:#000;background:#fff;border:1px solid #767676;padding:8px 10px}
+.hn-search button{min-height:44px;min-width:72px;padding:0 12px;font:13px Verdana,Geneva,sans-serif;color:#000;background:#ecece3;border:1px solid #767676;cursor:pointer}
+.hn-search button:active{background:#dddcd2}
+</style>
+<div id="hn-main">
+  <header class="hn-hd">
+    <div class="hn-hd-top">
+      <a href="#" class="hn-y-link" data-hn-view="front" title="Hacker News">
+        <span class="hn-y">Y</span>
+        <span class="hn-hnname">Hacker News</span>
+      </a>
+    </div>
+    <nav class="hn-nav" aria-label="Hacker News sections">
+      <a href="#" data-hn-view="new">new</a>
+      <a href="#">past</a>
+      <a href="#">comments</a>
+      <a href="#" data-hn-view="ask">ask</a>
+      <a href="#" data-hn-view="show">show</a>
+      <a href="#">jobs</a>
+      <a href="#">submit</a>
+      <a href="#">login</a>
+    </nav>
+  </header>
+  <main>
+    <ol id="hn-list" class="hn-list"></ol>
+  </main>
+  <footer class="hn-foot">
+    <div class="hn-yclinks">
+      <a href="#">Guidelines</a>
+      <a href="#">FAQ</a>
+      <a href="#">Lists</a>
+      <a href="#">API</a>
+      <a href="#">Security</a>
+      <a href="#">Legal</a>
+      <a href="#">Apply to YC</a>
+      <a href="#">Contact</a>
+    </div>
+    <form id="hn-search" class="hn-search">
+      <input type="search" name="q" placeholder="Search stories…" aria-label="Search stories" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <button type="submit">Search</button>
+    </form>
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('hn-root');
+  if (!root) return;
+  var D = [
+    ["Show HN: I built a SQLite extension that speaks the Postgres wire protocol","github.com/kestrel-db",412,"kestrel_mh",240,138],
+    ["Reverse-engineering the firmware of a $9 smart plug","solderpoint.io",534,"vexlab",420,96],
+    ["A visual guide to B-trees, and why databases love them","nodewise.net",318,"rjunker",190,57],
+    ["Ask HN: What's the most underrated tool in your daily workflow?","",176,"quietfold",130,312],
+    ["Why our Rust rewrite was slower, and what we learned","eng.loomstack.com",389,"tavik",370,244],
+    ["Linux 7.3 merges a new scheduler for hybrid CPU cores","kernelwatch.org",221,"kernelwatcher",300,89],
+    ["Launch HN: Tessellate (YC S26) – Version control for CAD models","tessellate.so",98,"ari_tess",175,64],
+    ["The quiet death of the 80-column terminal","inkwell.dev",287,"orsonwell",545,201],
+    ["Formal verification found a bug our tests missed for four years","distsys.review",456,"raftwatcher",660,132],
+    ["Compilers are just very patient pattern matchers (2019)","lambda-garden.org",143,"lambdagardener",250,41],
+    ["We replaced our ORM with plain SQL and deleted 40k lines","blog.harborline.io",267,"harborline",490,310],
+    ["Show HN: A 4KB text editor that fits in a boot sector","github.com/tinyboot",192,"tinyboot",380,47],
+    ["Datacenter cooling is now a bigger bottleneck than chips","thermalwire.com",174,"thermal_k",430,158],
+    ["How one misplaced semicolon took down our payments for 3 hours","postmortems.fyi",233,"hcoyle",610,119],
+    ["Measuring the real latency of your keyboard, end to end","latencylab.net",121,"latencylabs",320,38],
+    ["An oral history of the floppy disk","retrobits.org",88,"retrobits",255,23],
+    ["WebAssembly components are finally ready for production","wasmweekly.dev",165,"wasmwren",560,102],
+    ["Zig's comptime, explained with real-world examples","fieldnotes.codes",134,"zigzagger",495,61],
+    ["The economics of running a one-person SaaS for ten years","indiehours.com",301,"fjordbyte",850,187],
+    ["Ask HN: How do you keep up with papers without burning out?","",72,"grad_owl",315,54],
+    ["Show HN: Pixel-perfect classic Mac OS widgets in pure CSS","platinum-css.dev",157,"clarus",735,33],
+    ["The hidden cost of \"free\" CI minutes","buildcache.dev",96,"nbrekke",440,71],
+    ["How GPS receivers actually compute your position","signalpath.space",211,"pseudorange",965,76],
+    ["Why I still write my own static site generator in 2026","bytecellar.org",64,"bytecellar",365,49],
+    ["The first transatlantic cable and the engineer who was right too early (2021)","longhistory.press",143,"telegraphist",1090,28],
+    ["Postgres 19 beta: what's new for JSON and full-text search","pgplanet.org",118,"vacuumfull",790,44],
+    ["Show HN: Ferrule – a tiny typed config language that compiles to JSON","ferrule-lang.org",3,"ferrule_dev",34,0],
+    ["Plain shell scripts are underrated build tools","unixtavern.net",39,"awkmonk",530,1],
+    ["What I learned maintaining a font rasterizer for 12 years","glyphworks.org",109,"kernpair",905,37],
+    ["Building a mechanical keyboard from scratch, PCB included","keebjournal.com",176,"keebsmith",1510,92]
+  ];
+  var now = Date.now();
+  var items = D.map(function (r, i) {
+    return { id: i, t: r[0], d: r[1], p: r[2], u: r[3], m: r[4], c: r[5], up: 0, hid: 0, v: 0 };
+  });
+  var view = 'front', q = '';
+  var list = root.querySelector('#hn-list');
+  var form = root.querySelector('#hn-search');
+  var input = form.querySelector('input');
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function ago(m) {
+    return (m < 60 ? pl(m, 'minute') : m < 1440 ? pl(Math.floor(m / 60), 'hour') : pl(Math.floor(m / 1440), 'day')) + ' ago';
+  }
+  function row(s, n) {
+    var id = ' data-hn-id="' + s.id + '"';
+    var stamp = new Date(now - s.m * 60000).toISOString().slice(0, 19);
+    var site = s.d ? '<a href="#" data-hn-act="site" data-hn-site="' + esc(s.d) + '" title="' + esc(s.d) + '">(<span class="hn-sitestr">' + esc(s.d) + '</span>)</a>' : '';
+    var com = s.c ? pl(s.c, 'comment').replace(' ', '&nbsp;') : 'discuss';
+    return '<li class="hn-row" id="hn-s' + s.id + '">' +
+      '<div class="hn-left">' +
+        '<span class="hn-rank">' + n + '.</span>' +
+        '<a href="#" data-hn-act="up"' + id + ' class="hn-up' + (s.up ? ' hn-nosee' : '') + '" aria-label="upvote"><div class="hn-votearrow" title="upvote"></div></a>' +
+      '</div>' +
+      '<div class="hn-body">' +
+        '<div class="hn-titleline"><a href="#" data-hn-act="open"' + id + (s.v ? ' class="hn-v"' : '') + '>' + esc(s.t) + '</a></div>' +
+        '<div class="hn-subline"><span class="hn-score" id="hn-score-' + s.id + '">' + pl(s.p + s.up, 'point') + '</span> by ' + esc(s.u) + ' · <span title="' + stamp + '">' + ago(s.m) + '</span></div>' +
+        '<div class="hn-acts">' +
+          site +
+          (s.up ? '<a href="#" data-hn-act="unvote"' + id + '>unvote</a>' : '') +
+          '<a href="#" data-hn-act="hide"' + id + '>hide</a>' +
+          '<a href="#">' + com + '</a>' +
+        '</div>' +
+      '</div>' +
+    '</li>';
+  }
+  function render() {
+    var rows = items.filter(function (s) { return !s.hid; });
+    if (view === 'new') rows = rows.slice().sort(function (a, b) { return a.m - b.m; });
+    if (view === 'ask') rows = rows.filter(function (s) { return /^Ask HN/.test(s.t); });
+    if (view === 'show') rows = rows.filter(function (s) { return /^Show HN/.test(s.t); });
+    if (view === 'site') rows = rows.filter(function (s) { return s.d === q; });
+    if (view === 'search') rows = rows.filter(function (s) { return (s.t + ' ' + s.d + ' ' + s.u).toLowerCase().indexOf(q) >= 0; });
+    var h = rows.map(function (s, i) { return row(s, i + 1); }).join('');
+    if (!rows.length) h = '<li class="hn-empty">No stories found.</li>';
+    if (view === 'front' || view === 'new') h += '<li class="hn-more-wrap"><a href="#" class="hn-morelink">More</a></li>';
+    list.innerHTML = h;
+    root.querySelectorAll('.hn-nav [data-hn-view]').forEach(function (a) {
+      a.classList.toggle('hn-sel', a.getAttribute('data-hn-view') === view && view !== 'front');
+    });
+  }
+
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a || !root.contains(a)) return;
+    e.preventDefault();
+    var v = a.getAttribute('data-hn-view');
+    var act = a.getAttribute('data-hn-act');
+    var s = items[a.getAttribute('data-hn-id')];
+    if (v) { view = v; q = ''; input.value = ''; render(); window.scrollTo(0, 0); return; }
+    if (!act) return;
+    if (act === 'up' && s && !s.up) s.up = 1;
+    else if (act === 'unvote' && s) s.up = 0;
+    else if (act === 'hide' && s) s.hid = 1;
+    else if (act === 'open' && s) s.v = 1;
+    else if (act === 'site') { view = 'site'; q = a.getAttribute('data-hn-site'); window.scrollTo(0, 0); }
+    else return;
+    render();
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    q = input.value.trim().toLowerCase();
+    view = q ? 'search' : 'front';
+    render();
+    window.scrollTo(0, 0);
+  });
+
+  render();
+})();
+</script>
+</div>

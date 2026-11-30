@@ -14,7 +14,7 @@ Type a description, and a configurable LLM (Claude, OpenAI, any OpenAI-compatibl
 - **Floating control panel** — regenerate, copy share URL, configure, or reset — draggable and survives every generation
 - **Self-modifying** — generated pages can trigger their own regeneration via `window.regenerate(prompt)`
 - **Live model lists** — the Claude and OpenAI model dropdowns are loaded from each provider's `/v1/models` API with your key (cached for 12 hours), so new models show up without a code change. `auto` follows the newest Sonnet on Claude and the recommended GPT tier on OpenAI. A saved model the provider has retired falls back to `auto`
-- **Precomputed presets** — the four preset buttons ship with a precomputed result inlined as `?s=` state, so clicking one opens its demo instantly with no API key. Sources live in `examples/`; run `node examples/build.mjs` after editing them
+- **Precomputed presets** — the four preset buttons ship with desktop and mobile precomputed results inlined as `?s=` state, so clicking one opens its demo instantly with no API key (selecting the phone-first variant on screens `<= 640px`). Desktop sources live in `examples/` and mobile variants in `examples/mobile/`; run `node examples/build.mjs` after editing them (or `node examples/build.mjs --url <id> [--mobile]` to print a preview URL)
 
 ## providers
 
